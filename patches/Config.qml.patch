@@ -1,0 +1,22 @@
+--- a/modules/common/Config.qml	2026-12-25 17:04:22.708233118 -0300
++++ b/modules/common/Config.qml	2026-12-25 17:18:23.209617270 -0300
+@@ -209,6 +209,19 @@
+                         property real x: 400
+                         property real y: 100
+                     }
++                    property JsonObject antigravityUsage: JsonObject {
++                        property bool enable: true
++                        property bool showOnLockScreen: true
++                        property string placementStrategy: "followClock" // "followClock", "free", "leastBusy", "mostBusy"
++                        property string layout: "stacked-left" // "stacked-left", "split-5h-left", "split-weekly-left"
++                        property real x: 80
++                        property real y: 120
++                        property string style: "rings" // "rings", "minimal"
++                        property bool showConsumed: false // false = restante, true = usado
++                        property bool showResetTime: true
++                        property int refreshIntervalSec: 300
++                        property string agyPath: ""
++                    }
+                 }
+                 property string wallpaperPath: ""
+                 property string thumbnailPath: ""

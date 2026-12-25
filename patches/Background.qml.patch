@@ -1,0 +1,37 @@
+--- a/modules/ii/background/Background.qml	2026-12-25 17:04:22.708233118 -0300
++++ b/modules/ii/background/Background.qml	2026-12-25 17:08:14.064541896 -0300
+@@ -17,6 +17,7 @@
+ import qs.modules.ii.background.widgets
+ import qs.modules.ii.background.widgets.clock
+ import qs.modules.ii.background.widgets.weather
++import qs.modules.ii.background.widgets.antigravityUsage
+ 
+ Variants {
+     id: root
+@@ -266,6 +267,7 @@
+                 }
+ 
+                 FadeLoader {
++                    id: clockLoader
+                     shown: Config.options.background.widgets.clock.enable
+                     sourceComponent: ClockWidget {
+                         screenWidth: bgRoot.screen.width
+@@ -276,6 +278,18 @@
+                         wallpaperSafetyTriggered: bgRoot.wallpaperSafetyTriggered
+                     }
+                 }
++
++                FadeLoader {
++                    shown: Config.options.background.widgets.antigravityUsage.enable
++                    sourceComponent: AntigravityUsageWidget {
++                        screenWidth: bgRoot.screen.width
++                        screenHeight: bgRoot.screen.height
++                        scaledScreenWidth: bgRoot.screen.width
++                        scaledScreenHeight: bgRoot.screen.height
++                        wallpaperScale: 1
++                        clockWidget: clockLoader.item
++                    }
++                }
+             }
+         }
+     }

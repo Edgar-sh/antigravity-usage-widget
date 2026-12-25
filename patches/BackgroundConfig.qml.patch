@@ -1,0 +1,172 @@
+--- a/modules/settings/BackgroundConfig.qml	2026-12-25 17:04:22.708233118 -0300
++++ b/modules/settings/BackgroundConfig.qml	2026-12-25 17:18:23.215617220 -0300
+@@ -614,4 +614,169 @@
+             }
+         }
+     }
++
++    ContentSection {
++        icon: "donut_large"
++        title: Translation.tr("Widget: Antigravity Usage")
++
++        ConfigRow {
++            Layout.fillWidth: true
++
++            ConfigSwitch {
++                Layout.fillWidth: false
++                buttonIcon: "check"
++                text: Translation.tr("Enable")
++                checked: Config.options.background.widgets.antigravityUsage.enable
++                onCheckedChanged: {
++                    Config.options.background.widgets.antigravityUsage.enable = checked;
++                }
++            }
++            Item {
++                Layout.fillWidth: true
++            }
++            ConfigSelectionArray {
++                Layout.fillWidth: false
++                currentValue: Config.options.background.widgets.antigravityUsage.placementStrategy
++                onSelected: newValue => {
++                    Config.options.background.widgets.antigravityUsage.placementStrategy = newValue;
++                }
++                options: [
++                    {
++                        displayName: Translation.tr("Follow clock"),
++                        icon: "schedule",
++                        value: "followClock"
++                    },
++                    {
++                        displayName: Translation.tr("Draggable"),
++                        icon: "drag_pan",
++                        value: "free"
++                    },
++                    {
++                        displayName: Translation.tr("Least busy"),
++                        icon: "category",
++                        value: "leastBusy"
++                    },
++                    {
++                        displayName: Translation.tr("Most busy"),
++                        icon: "shapes",
++                        value: "mostBusy"
++                    },
++                ]
++            }
++        }
++
++        ConfigRow {
++            Layout.fillWidth: true
++            visible: Config.options.background.widgets.antigravityUsage.placementStrategy === "followClock"
++
++            StyledText {
++                Layout.fillWidth: true
++                text: Translation.tr("Position around clock")
++                color: Appearance.colors.colOnSecondaryContainer
++            }
++            ConfigSelectionArray {
++                Layout.fillWidth: false
++                currentValue: Config.options.background.widgets.antigravityUsage.layout
++                onSelected: newValue => {
++                    Config.options.background.widgets.antigravityUsage.layout = newValue;
++                }
++                options: [
++                    {
++                        displayName: Translation.tr("Stacked left"),
++                        icon: "view_agenda",
++                        value: "stacked-left"
++                    },
++                    {
++                        displayName: Translation.tr("5h ↖  Sem ↘"),
++                        icon: "north_west",
++                        value: "split-5h-left"
++                    },
++                    {
++                        displayName: Translation.tr("Sem ↖  5h ↘"),
++                        icon: "south_east",
++                        value: "split-weekly-left"
++                    },
++                ]
++            }
++        }
++
++        ConfigRow {
++            Layout.fillWidth: true
++
++            StyledText {
++                Layout.fillWidth: true
++                text: Translation.tr("Style")
++                color: Appearance.colors.colOnSecondaryContainer
++            }
++            ConfigSelectionArray {
++                Layout.fillWidth: false
++                currentValue: Config.options.background.widgets.antigravityUsage.style
++                onSelected: newValue => {
++                    Config.options.background.widgets.antigravityUsage.style = newValue;
++                }
++                options: [
++                    {
++                        displayName: Translation.tr("Rings"),
++                        icon: "donut_large",
++                        value: "rings"
++                    },
++                    {
++                        displayName: Translation.tr("Minimal"),
++                        icon: "title",
++                        value: "minimal"
++                    },
++                ]
++            }
++        }
++
++        ConfigRow {
++            Layout.fillWidth: true
++
++            ConfigSwitch {
++                Layout.fillWidth: true
++                buttonIcon: "lock"
++                text: Translation.tr("Show on lock screen")
++                checked: Config.options.background.widgets.antigravityUsage.showOnLockScreen
++                onCheckedChanged: {
++                    Config.options.background.widgets.antigravityUsage.showOnLockScreen = checked;
++                }
++            }
++            ConfigSwitch {
++                Layout.fillWidth: true
++                buttonIcon: "schedule"
++                text: Translation.tr("Show reset time")
++                checked: Config.options.background.widgets.antigravityUsage.showResetTime
++                onCheckedChanged: {
++                    Config.options.background.widgets.antigravityUsage.showResetTime = checked;
++                }
++            }
++        }
++
++        ConfigRow {
++            Layout.fillWidth: true
++
++            ConfigSwitch {
++                Layout.fillWidth: true
++                buttonIcon: "percent"
++                text: Translation.tr("Show consumed instead of remaining")
++                checked: Config.options.background.widgets.antigravityUsage.showConsumed
++                onCheckedChanged: {
++                    Config.options.background.widgets.antigravityUsage.showConsumed = checked;
++                }
++            }
++        }
++
++        ConfigSpinBox {
++            icon: "refresh"
++            text: Translation.tr("Refresh interval (minutes)")
++            value: Math.max(1, Math.round(Config.options.background.widgets.antigravityUsage.refreshIntervalSec / 60))
++            from: 1
++            to: 60
++            stepSize: 1
++            onValueChanged: {
++                if (!Config.ready) return;
++                Config.options.background.widgets.antigravityUsage.refreshIntervalSec = value * 60;
++            }
++        }
++    }
+ }
